@@ -21,10 +21,3 @@ class S3Stack(Stack):
             auto_delete_objects=True,
             encryption=s3.BucketEncryption.S3_MANAGED,
         )
-
-        # Output the bucket ARN
-        CfnOutput(self, "S3BucketARN",
-            value=bucket.bucket_arn,
-            description="The ARN of the S3 bucket",
-            export_name="MyS3BucketARN", # Name for cross-stack reference
-        )
