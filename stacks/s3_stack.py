@@ -26,20 +26,13 @@ class S3Stack(Stack):
 
         bucket = s3.Bucket(
             self,
-            "sunny-cdk-test-bucket-03",
-            bucket_name="sunny-cdk-test-bucket-03",
+            "iac-11046-bucket",
+            bucket_name="iac-11046-bucket",
             versioned=True,
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=True,
             # encryption=s3.BucketEncryption.S3_MANAGED,
             lifecycle_rules=self._padding_lifecycle_rules(padding_rule_count) or None,
-        )
-
-        # Output the bucket ARN
-        CfnOutput(self, "S3BucketARN",
-            value=bucket.bucket_arn,
-            description="The ARN of the S3 bucket",
-            export_name="MyS3BucketARN", # Name for cross-stack reference
         )
 
     def _padding_rule_count(self) -> int:
