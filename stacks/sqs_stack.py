@@ -19,16 +19,9 @@ class SQSStack(Stack):
 
         queue = sqs.Queue(
             self,
-            "MyQueue3",
+            "iac-11046-queue",
             queue_name=queue_name,
             visibility_timeout=Duration.seconds(1000),
             retention_period=Duration.days(retention_days),
             removal_policy=RemovalPolicy.DESTROY,
-        )
-
-        # Output the queue ARN
-        CfnOutput(self, "SQSQueueARN",
-            value=queue.queue_arn,
-            description="The ARN of the SQS queue",
-            export_name="MySQSQueueARN", # Name for cross-stack reference
         )
