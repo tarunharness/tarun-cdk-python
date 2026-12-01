@@ -37,8 +37,8 @@ class S3Stack(Stack):
 
         bucket = s3.Bucket(
             self,
-            "sunny-cdk-test-bucket-03",
-            bucket_name="sunny-cdk-test-bucket-03",
+            "iac-11046-bucket",
+            bucket_name="iac-11046-bucket",
             versioned=True,
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=True,
@@ -50,13 +50,6 @@ class S3Stack(Stack):
         if padding_bytes > 0:
             cfn_bucket = cast(s3.CfnBucket, bucket.node.default_child)
             cfn_bucket.add_metadata("TemplatePadding", self._padding_text(padding_bytes))
-
-        # Output the bucket ARN
-        CfnOutput(self, "S3BucketARN",
-            value=bucket.bucket_arn,
-            description="The ARN of the S3 bucket",
-            export_name="MyS3BucketARN", # Name for cross-stack reference
-        )
 
     def _padding_rule_count(self) -> int:
         # Context values passed on the command line (-c) arrive as strings.
