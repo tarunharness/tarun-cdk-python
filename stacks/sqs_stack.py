@@ -19,7 +19,7 @@ class SQSStack(Stack):
 
         queue = sqs.Queue(
             self,
-            "MyQueue3",
+            "iacm-Execution-MyQueue",
             queue_name=queue_name,
             visibility_timeout=Duration.seconds(6000),
             retention_period=Duration.days(retention_days),
