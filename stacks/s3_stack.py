@@ -14,8 +14,8 @@ class S3Stack(Stack):
 
         bucket = s3.Bucket(
             self,
-            "sunny-cdk-test-bucket-03",
-            bucket_name="sunny-cdk-test-bucket-03",
+            "iacm-execution-bucket",
+            bucket_name="iacm-execution-bucket",
             versioned=False,
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=False,
