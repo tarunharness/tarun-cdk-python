@@ -19,7 +19,7 @@ class S3Stack(Stack):
             versioned=False,
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=False,
-            #encryption=s3.BucketEncryption.S3_MANAGED,
+            encryption=s3.BucketEncryption.S3_MANAGED,
         )
 
         # Output the bucket ARN
