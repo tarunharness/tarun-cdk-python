@@ -30,5 +30,5 @@ class SQSStack(Stack):
         CfnOutput(self, "SQSQueueARN",
             value=queue.queue_arn,
             description="The ARN of the SQS queue",
-            export_name="MySQSQueueARN", # Name for cross-stack reference
+            export_name="iacm-Execution-MyQueue-ARN", # Name for cross-stack reference
         )
