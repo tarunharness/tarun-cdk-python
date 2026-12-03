@@ -7,7 +7,5 @@ from stacks.sqs_stack import SQSStack
 
 app = cdk.App()
 S3Stack(app, "S3Stack")
-SQSStack(app, "SQSStack")
-# EC2Stack(app, "EC2Stack")
 
 app.synth()
