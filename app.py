@@ -7,6 +7,5 @@ from stacks.sqs_stack import SQSStack
 
 app = cdk.App()
 S3Stack(app, "DefaultPipelineS3Stack")
-SQSStack(app, "DefaultPipelineSQSStack")
 
 app.synth()
